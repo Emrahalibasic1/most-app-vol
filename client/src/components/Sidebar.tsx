@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { Link, NavLink } from "react-router-dom";
 import { teams } from "../data/mockDashboard";
+import { useSettings } from "../hooks/useSettings";
 
 const navItems = [
   { label: "Kontrolna tabla", path: "/", icon: LayoutDashboard },
@@ -22,6 +23,7 @@ const navItems = [
 ];
 
 function Sidebar() {
+  const { appearance } = useSettings();
   return (
     <aside className="flex flex-col w-64 border-r border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900">
       <div>
@@ -78,7 +80,9 @@ function Sidebar() {
           >
             <span className="flex items-center gap-2">
               <span
-                className={`inline-block h-2.5 w-2.5 rounded-full ${team.color}`}
+                className={`inline-block h-2.5 w-2.5 rounded-full ${
+                  appearance.showTeamColors ? team.color : "bg-slate-300 dark:bg-slate-600"
+                }`}
               />
               {team.name}
             </span>
