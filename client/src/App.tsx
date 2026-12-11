@@ -5,6 +5,7 @@ import AppLayout from './components/AppLayout'
 import Tasks from './pages/Tasks'
 import Teams from './pages/Teams'
 import Okr from './pages/Okr'
+import Profile from './pages/Profile'
 function App() {
 
   return (
@@ -16,7 +17,7 @@ function App() {
              <Route path='/sastanci' element = {<h1 className='p-8 text-2xl font-bold'> Sastanci</h1>} />
                 <Route path='/okr' element = {<Okr />} />
                    <Route path='/izvjestaji' element = {<h1 className='p-8 text-2xl font-bold'> Izvjestaji</h1>} />
-                      <Route path='/profil' element = {<h1 className='p-8 text-2xl font-bold'> Profil</h1>} />
+                      <Route path='/profil' element = {<Profile />} />
       </Route>
    </Routes>
     
