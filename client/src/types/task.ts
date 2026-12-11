@@ -9,6 +9,14 @@ export interface Member {
   avatarClass: string;
 }
 
+export interface TaskCompletion {
+  summary: string; // završni osvrt, min. 30 karaktera
+  hours?: number;
+  proofUrl?: string;
+  notifyCoordinator: boolean;
+  completedAt: string; // ISO
+}
+
 export interface Task {
   id: string;
   title: string;
@@ -21,6 +29,7 @@ export interface Task {
   keyResult?: string;
   comments: number;
   attachments: number;
+  completion?: TaskCompletion;
 }
 
 export const COLUMNS: { status: TaskStatus; label: string; dotClass: string }[] = [
@@ -43,3 +52,5 @@ export const PRIORITIES: Record<Priority, { label: string; pillClass: string; do
   srednji: { label: "Srednji", pillClass: "bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300", dotClass: "bg-amber-500" },
   nizak: { label: "Nizak", pillClass: "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300", dotClass: "bg-slate-400" },
 };
+
+export const MIN_SUMMARY_LENGTH = 30;

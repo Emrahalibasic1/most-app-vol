@@ -4,6 +4,7 @@ import { Route, Routes } from 'react-router-dom'
 import AppLayout from './components/AppLayout'
 import Tasks from './pages/Tasks'
 import Teams from './pages/Teams'
+import Okr from './pages/Okr'
 function App() {
 
   return (
@@ -13,7 +14,7 @@ function App() {
         <Route path='/zadaci' element = {<Tasks />} />
           <Route path='/timovi' element = {<Teams />} />
              <Route path='/sastanci' element = {<h1 className='p-8 text-2xl font-bold'> Sastanci</h1>} />
-                <Route path='/okr' element = {<h1 className='p-8 text-2xl font-bold'> OKR Ciljevi</h1>} />
+                <Route path='/okr' element = {<Okr />} />
                    <Route path='/izvjestaji' element = {<h1 className='p-8 text-2xl font-bold'> Izvjestaji</h1>} />
                       <Route path='/profil' element = {<h1 className='p-8 text-2xl font-bold'> Profil</h1>} />
       </Route>

@@ -5,9 +5,10 @@ import TaskCard from "./TaskCard";
 type Props = {
   tasks: Task[];
   members: Member[];
+  onOpenTask?: (id: string) => void;
 };
 
-function KanbanBoard({ tasks, members }: Props) {
+function KanbanBoard({ tasks, members, onOpenTask }: Props) {
   return (
     <div className="grid grid-cols-1 items-start gap-6 md:grid-cols-2 xl:grid-cols-4">
       {COLUMNS.map((col) => {
@@ -28,6 +29,7 @@ function KanbanBoard({ tasks, members }: Props) {
                 key={task.id}
                 task={task}
                 assignee={members.find((m) => m.id === task.assigneeId)}
+                onOpen={onOpenTask}
               />
             ))}
           </section>

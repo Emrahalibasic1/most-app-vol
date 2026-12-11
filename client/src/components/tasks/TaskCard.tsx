@@ -5,6 +5,7 @@ import { Clock, MessageSquare, Paperclip } from "lucide-react";
 type Props = {
   task: Task;
   assignee?: Member;
+  onOpen?: (id: string) => void;
 };
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "Maj", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dec"];
@@ -14,12 +15,23 @@ function formatDue(iso: string): string {
   return `${String(d.getDate()).padStart(2, "0")}. ${MONTHS[d.getMonth()]}`;
 }
 
-function TaskCard({ task, assignee }: Props) {
+function TaskCard({ task, assignee, onOpen }: Props) {
   const team = TEAMS[task.team];
   const priority = PRIORITIES[task.priority];
 
   return (
-    <div className="mb-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+    <div
+      role="button"
+      tabIndex={0}
+      onClick={() => onOpen?.(task.id)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onOpen?.(task.id);
+        }
+      }}
+      className="mb-3 cursor-pointer rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-blue-300 hover:shadow-md focus-visible:outline-2 focus-visible:outline-blue-500 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-blue-700"
+    >
       <div className="flex items-center justify-between">
         <span className={`rounded-md px-2 py-0.5 text-xs font-semibold ${team.badgeClass}`}>
           {team.label}
