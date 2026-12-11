@@ -34,7 +34,6 @@ export function setThemeMode(mode: ThemeMode): void {
   try {
     localStorage.setItem(KEY, mode);
   } catch {
-    /* privatni mod: tema važi samo do osvježavanja */
   }
   applyClass();
   window.dispatchEvent(new Event(EVENT));
@@ -44,8 +43,6 @@ export function subscribeTheme(callback: () => void): () => void {
   window.addEventListener(EVENT, callback);
   return () => window.removeEventListener(EVENT, callback);
 }
-
-/** Poziva se jednom pri pokretanju aplikacije (main.tsx), prije prvog rendera. */
 export function initTheme(): void {
   applyClass();
 
@@ -53,13 +50,10 @@ export function initTheme(): void {
     applyClass();
     window.dispatchEvent(new Event(EVENT));
   };
-
-  // Promjena sistemske teme (važi samo u "Sistemski" modu)
   window.matchMedia(QUERY).addEventListener("change", () => {
     if (getThemeMode() === "system") notify();
   });
 
-  // Promjena teme u drugom tabu
   window.addEventListener("storage", (e) => {
     if (e.key === KEY) notify();
   });
